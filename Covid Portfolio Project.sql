@@ -13,8 +13,8 @@ Where continent is not null
 order by 1,2
 
 
--- Looking at Total Cases vs Total Deaths
--- Shows the likelihood of dieing if you contract covid in your country
+-- Total Cases vs Total Deaths
+-- Shows the likelihood of dying if you contract covid in Nigeria
 Select Location, date, total_cases, total_deaths, (total_deaths/total_cases)*100 as DeathPercentage
 from PortfolioProjects..CovidDeaths
 where location like '%Nigeria%'
@@ -22,7 +22,7 @@ and continent is not null
 order by 1,2
 
 
---Looking at the Total Cases vs Population
+--Total Cases vs Population
 --Shows what Percentage of population got Covid
 
 Select Location, date, population, total_cases, (total_cases/population)*100 as InfectedPercentage
@@ -32,7 +32,7 @@ Where continent is not null
 order by 1,2
 
 
---Looking at Countries with Highest Infection Rate Compared to Population
+--Countries with Highest Infection Rate Compared to Population
 
 Select Location, population, MAX(total_cases) as HighestInfectionCount, MAX((total_cases/population))*100 as InfectedPercentage
 From PortfolioProjects..CovidDeaths
@@ -42,7 +42,7 @@ Group by Location, Population
 order by InfectedPercentage desc
 
 
---Looking at Countries with Highest Deaths Count per Population
+--Countries with Highest Deaths Count per Population
 Select Location, MAX(total_deaths) as TotalDeathCount
 From PortfolioProjects..CovidDeaths
 --Where location like '%Nigeria%'
@@ -51,7 +51,7 @@ Group by Location
 order by TotalDeathCount desc
 
 
---LET'S BREAK THINGS DOWN BY CONTINENT
+-- BREAKING THINGS DOWN BY CONTINENT
 
 Select location, continent, MAX(total_deaths) as TotalDeathCount
 From PortfolioProjects..CovidDeaths
@@ -61,7 +61,7 @@ Group by continent
 order by TotalDeathCount desc
 
 
---Showing continents with the highest death count
+--Continents with the highest death count
 
 
 Select location, continent, MAX(total_deaths) as TotalDeathCount
@@ -94,7 +94,7 @@ Where continent is not null
 order by 1,2
 
 
---Looking at Total Population vs Vaccinations
+--Total Population vs Vaccinations
 
 Select dea.continent, dea.location, dea.date, dea.population, vac.new_vaccinations
 , SUM(Cast(vac.new_vaccinations as int)) OVER (Partition by dea.Location Order by dea.location, dea.date) as RollingPeopleVaccinated
@@ -107,7 +107,6 @@ Join PortfolioProjects..CovidVaccinations vac
 
 
      --To Look at The Total Population vs Vaccinations
-     -- We Use a CTE or a Temp Table Because We Can't Use The RPVcolumn  Because it Was a Column Just Created
      
      
      --Using CTE
@@ -155,7 +154,7 @@ Join PortfolioProjects..CovidVaccinations vac
      From #PercentPopulationVaccinated
 
 
-     --Creating View to Store Data for Later Visualizations
+     --View to Store Data for Later Visualizations
      
      Create view PercentPopulationVaccinated as
      Select dea.continent, dea.location, dea.date, dea.population, vac.new_vaccinations
